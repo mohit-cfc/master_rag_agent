@@ -1,0 +1,101 @@
+[project]
+name = "master-rag-agent-template"
+version = "1.0.0"
+description = "Production-ready multi-agent RAG system with role-based authorization for Vertex AI. Includes orchestrator + sub-agents (corpus management & querying) with admin/user access control."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = [
+    "vertex-ai",
+    "rag",
+    "multi-agent",
+    "authorization",
+    "google-adk",
+    "ai-agent"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.11",
+]
+
+# Core dependencies needed for the agent to run
+dependencies = [
+    "google-adk>=0.5.0",
+    "google-cloud-aiplatform>=1.92.0",
+    "google-cloud-storage>=2.19.0",
+    "google-genai>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "Deprecated>=1.2.14",
+    # Flask server dependencies
+    "flask>=3.0.0",
+    "gunicorn>=21.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Hatchling build configuration
+[tool.hatch.build.targets.wheel]
+# Include packages from template
+packages = ["sub_agents", "tools"]
+
+[tool.hatch.build.targets.wheel.sources]
+# Map packages to their location
+"" = "."
+
+# Agent Starter Pack Template Configuration
+[tool.agent-starter-pack]
+# No base template - this is a complete standalone template
+base_template = "none"
+
+# Template metadata
+name = "Master RAG Agent - Multi-Agent with Authorization"
+description = """
+Production-ready hierarchical multi-agent system for Vertex AI RAG operations.
+
+Features:
+- 🎯 Orchestrator pattern with specialized sub-agents
+- 🔐 Role-based authorization (admin/user)
+- 📚 Corpus management (create, delete, list, add/remove documents)
+- 🔍 Document querying with RAG
+- 🚀 Production-ready Flask API
+- 🐳 Cloud Run deployment included
+- 🔒 Session-based authentication
+"""
+
+# Template settings
+[tool.agent-starter-pack.settings]
+# Deployment options this template supports
+deployment_targets = ["cloud_run"]
+
+# No frontend - this is a backend API agent
+frontend_type = "none"
+
+# Skip agent directory - our agent files are at root level
+# Agent Starter Pack will copy everything as-is
+
+# Session storage (users can upgrade to cloud_sql for production)
+session_type = "in_memory"
+
+# Data ingestion is handled by our custom tools
+include_data_ingestion = false
+
+# Custom metadata for template discovery
+[tool.agent-starter-pack.metadata]
+category = "RAG"
+use_cases = ["document-qa", "knowledge-base", "enterprise-search"]
+tags = ["multi-agent", "authorization", "vertex-ai-rag", "production-ready"]
+difficulty = "intermediate"
